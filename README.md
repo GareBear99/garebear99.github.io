@@ -23,8 +23,8 @@ This package fixes both halves of "connect your site to AdSense":
    AdSense Auto ads code (`ca-pub-5584590642779290`) installed and links to the
    ADMENSION portal, VALLIS, and the TizWildin HUB. Auto ads is ON for the site,
    so no slot IDs are needed. This page is the continuity root: it links into
-   the portal, which links into VALLIS — the content volume that got the site
-   accepted in the first place stays integrated.
+   the portal, and to VALLIS at its own standalone site — the content volume
+   that got the site accepted in the first place stays live.
 
 ## How to publish (Gary's step)
 
