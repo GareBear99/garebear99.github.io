@@ -1,0 +1,13 @@
+# ads.txt for garebear99.github.io
+# https://garebear99.github.io/ads.txt
+#
+# This file MUST live at the root of the site (garebear99.github.io/ads.txt)
+# for AdSense to find it. The ADMENSION repo's own ads.txt
+# (garebear99.github.io/ADMENSION/ads.txt) has the same line, but AdSense
+# only checks the domain root — that is why the account showed
+# "ads.txt: Not found" on 2026-11-03.
+#
+# Publisher ID verified live in Gary's AdSense account, 2026-11-03.
+
+# Google AdSense
+google.com, pub-5584590642779290, DIRECT, f08c47fec0942fa0
