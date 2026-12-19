@@ -39,6 +39,23 @@
   .shot .bar{display:flex;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--faint)}
   .shot .lights{display:flex;gap:6px} .shot .lights i{width:10px;height:10px;border-radius:50%;display:block}
   .shot img{display:block;width:100%;height:auto}
+
+  /* Slideshow (Gary 2026-12-18): dots show position in lineup */
+  .slideshow{position:relative;overflow:hidden}
+  .slides{display:flex;transition:transform .55s ease}
+  .slide{min-width:100%;margin:0}
+  .slide img{display:block;width:100%;height:auto}
+  .slide figcaption{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--dim);padding:10px 14px;border-top:1px solid var(--line);background:rgba(5,5,7,.72)}
+  .slide figcaption b{color:var(--blood2)}
+  .slide-arrow{position:absolute;top:42%;z-index:3;width:42px;height:42px;border:1px solid var(--line2);background:rgba(5,5,7,.72);color:var(--ink);font-size:1.3rem;cursor:pointer}
+  .slide-arrow:hover{border-color:var(--blood2);box-shadow:0 0 18px rgba(255,59,87,.5)}
+  .slide-prev{left:12px}.slide-next{right:12px}
+  .slide-dots{display:flex;gap:9px;justify-content:center;align-items:center;padding:13px 0 4px}
+  .slide-dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.14);cursor:pointer;padding:0;transition:all .2s}
+  .slide-dot:hover{background:rgba(255,59,87,.55)}
+  .slide-dot.active{background:var(--blood2);border-color:var(--blood2);box-shadow:0 0 12px rgba(255,59,87,.95);transform:scale(1.25)}
+  .slide-count{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--faint);text-align:center;padding-bottom:10px}
+  @media (prefers-reduced-motion:reduce){.slides{transition:none}}
   .caption{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.06em;margin:10px 2px 0}
   section{padding:44px 0 6px}
   .sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
@@ -115,11 +132,27 @@
       <span class="chip"><span class="dot"></span> SYNTH &gt; AI CHAT &gt; LUCIFERAI</span>
       <span class="chip warn"><span class="dot"></span> SENTINEL <b>DORMANT</b></span>
     </div>
-    <figure class="hud shot">
-      <div class="bar"><span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span><span>LUCID TERMINAL &mdash; LIVE UI</span><span style="margin-left:auto">FEED: REAL SCREENSHOT</span></div>
-      <img src="lucid-terminal-ui.jpg" alt="Lucid Terminal interface: explorer, command history, terminal pane and the red blood-drop silencer in the prompt bar" width="1106" height="710" loading="lazy">
-    </figure>
-    <p class="caption">// REAL UI CAPTURE &mdash; NOTE THE BLOOD DROP IN THE PROMPT BAR, BOTTOM LEFT.</p>
+    <div class="hud shot slideshow" id="lucid-slideshow" aria-roledescription="carousel" aria-label="Lucid Terminal screenshots">
+      <div class="bar"><span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span><span>LUCID TERMINAL &mdash; LIVE UI</span><span style="margin-left:auto">FEED: REAL SCREENSHOTS</span></div>
+      <div class="slides" id="lucid-slides">
+        <figure class="slide"><img src="lucid-slide-1-terminal.jpg" alt="Lucid Terminal v1.1.0 terminal pane at DEFCON 3, command history and prompt bar" width="1280" height="823" loading="eager"><figcaption><b>1 / 5</b> &mdash; TERMINAL &mdash; DEFCON 3, plain shell, blood drop in the prompt bar</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-2-synth.jpg" alt="Lucid Terminal synth shell: wireframe globe with glowing eye at centre, probe settings and shell panels" width="1280" height="823" loading="lazy"><figcaption><b>2 / 5</b> &mdash; SYNTH &mdash; Proto-Synth shell, wireframe globe and eye, Sentinel mounted and dormant</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-3-ai-chat.jpg" alt="Lucid Terminal AI Chat surface beside the synth shell, separate from the terminal" width="1280" height="823" loading="lazy"><figcaption><b>3 / 5</b> &mdash; AI CHAT &mdash; its own surface beside the synth, never inside your shell</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-4-settings.jpg" alt="Lucid Terminal Settings appearance themes with AI Chat surface beside it" width="1280" height="823" loading="lazy"><figcaption><b>4 / 5</b> &mdash; SETTINGS &mdash; themes, security, permissions, plugins and modules</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-5-profiles.jpg" alt="Lucid Terminal profiles screen with Default, Verify, Genesis and Guest Access" width="1280" height="823" loading="lazy"><figcaption><b>5 / 5</b> &mdash; PROFILES &mdash; Default first, guest access with the synth in demo mode</figcaption></figure>
+      </div>
+      <button class="slide-arrow slide-prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="slide-arrow slide-next" type="button" aria-label="Next photo">&#8250;</button>
+      <div class="slide-dots" role="tablist" aria-label="Photo position">
+        <button class="slide-dot active" type="button" data-slide="0" aria-label="Show photo 1: Terminal" aria-current="true"></button>
+        <button class="slide-dot" type="button" data-slide="1" aria-label="Show photo 2: Synth shell" aria-current="false"></button>
+        <button class="slide-dot" type="button" data-slide="2" aria-label="Show photo 3: AI Chat" aria-current="false"></button>
+        <button class="slide-dot" type="button" data-slide="3" aria-label="Show photo 4: Settings" aria-current="false"></button>
+        <button class="slide-dot" type="button" data-slide="4" aria-label="Show photo 5: Profiles" aria-current="false"></button>
+      </div>
+      <div class="slide-count" id="lucid-slide-count">PHOTO 1 OF 5 &mdash; TERMINAL</div>
+    </div>
+    <p class="caption">// REAL UI CAPTURES FROM LUCID TERMINAL v1.1.0 &mdash; DOTS SHOW WHICH PHOTO YOU ARE ON.</p>
   </div>
 
   <section id="systems">
@@ -234,7 +267,7 @@
   <section id="proof">
     <div class="sec-head"><span class="idx">05</span><h2>Proof / Honesty</h2><span class="rule"></span><span class="chip warn"><span class="dot"></span> READ THE LABEL</span></div>
     <div class="hud table-wrap"><table>
-      <tr><th>Real &amp; live</th><td><strong>v1.1.0 release</strong> is published and downloadable; the screenshot on this page is a real UI capture, blood drop visible in the prompt bar</td></tr>
+      <tr><th>Real &amp; live</th><td><strong>v1.1.0 release</strong> is published and downloadable; the slideshow on this page is real v1.1.0 UI captures, blood drop visible in the prompt bar</td></tr>
       <tr><th>Real &amp; standing</th><td><strong>DEFCON 3</strong> is the standing level, always, until the planned revamp just before Creator Build</td></tr>
       <tr><th>Dormant, labelled</th><td>The <strong>Sentinel is dormant</strong> until Gary wakes it &mdash; this page does not claim otherwise</td></tr>
       <tr><th>Silencer semantics</th><td>Silenced = greyed, visible, clickable, runtime and ticks keep running. The drop disappears only when LuciferAI is off in Settings</td></tr>
@@ -314,6 +347,35 @@
   <span style="margin-left:auto">&copy; 2026 Gary Doman</span>
 </div></footer>
 
+
+<script>
+(function(){
+  var box=document.getElementById('lucid-slideshow'); if(!box) return;
+  var track=document.getElementById('lucid-slides');
+  var dots=[].slice.call(box.querySelectorAll('.slide-dot'));
+  var count=document.getElementById('lucid-slide-count');
+  var names=['TERMINAL','SYNTH SHELL','AI CHAT','SETTINGS','PROFILES'];
+  var i=0,timer=null;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    i=(n+dots.length)%dots.length;
+    track.style.transform='translateX(-'+(i*100)+'%)';
+    dots.forEach(function(d,k){d.classList.toggle('active',k===i);d.setAttribute('aria-current',k===i?'true':'false');});
+    count.textContent='PHOTO '+(i+1)+' OF '+dots.length+' \u2014 '+names[i];
+  }
+  function play(){ if(reduced||timer) return; timer=setInterval(function(){show(i+1);},4500); }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.slide);stop();play();});});
+  box.querySelector('.slide-prev').addEventListener('click',function(){show(i-1);stop();play();});
+  box.querySelector('.slide-next').addEventListener('click',function(){show(i+1);stop();play();});
+  box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',play);
+  box.addEventListener('focusin',stop); box.addEventListener('focusout',play);
+  var x0=null;
+  box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop();},{passive:true});
+  box.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(i+(dx<0?1:-1)); x0=null; play(); },{passive:true});
+  show(0); play();
+})();
+</script>
 <script src="../shared-ads.js" data-surface="lucid" data-adsense="allowed" data-config="../ad_config.json" defer></script>
 </body>
 </html>
