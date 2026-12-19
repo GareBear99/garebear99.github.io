@@ -48,7 +48,7 @@
   .slide figcaption{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--dim);padding:10px 14px;border-top:1px solid var(--line);background:rgba(5,5,7,.72)}
   .slide figcaption b{color:var(--blood2)}
   .slide-arrow{position:absolute;top:42%;z-index:3;width:42px;height:42px;border:1px solid var(--line2);background:rgba(5,5,7,.72);color:var(--ink);font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
-  .slideshow:hover .slide-arrow,.slideshow:focus-within .slide-arrow{opacity:1;pointer-events:auto}
+  .slideshow:hover .slide-arrow{opacity:1;pointer-events:auto}
   .slide-arrow:hover{border-color:var(--blood2);box-shadow:0 0 18px rgba(255,59,87,.5)}
   .slide-prev{left:12px}.slide-next{right:12px}
   .slide-dots{display:flex;gap:9px;justify-content:center;align-items:center;padding:13px 0 4px}
@@ -365,8 +365,8 @@
   function play(){ if(reduced||timer) return; timer=setInterval(function(){show(i+1);},4500); }
   function stop(){ if(timer){clearInterval(timer);timer=null;} }
   dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.slide);stop();play();});});
-  box.querySelector('.slide-prev').addEventListener('click',function(){show(i-1);stop();play();});
-  box.querySelector('.slide-next').addEventListener('click',function(){show(i+1);stop();play();});
+  box.querySelector('.slide-prev').addEventListener('click',function(){show(i-1);stop();play();this.blur();});
+  box.querySelector('.slide-next').addEventListener('click',function(){show(i+1);stop();play();this.blur();});
   box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',play);
   box.addEventListener('focusin',stop); box.addEventListener('focusout',play);
   var x0=null;
