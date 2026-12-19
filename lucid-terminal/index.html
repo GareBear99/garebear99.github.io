@@ -46,8 +46,8 @@
   .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
   .sec-head .idx{font-family:var(--mono);color:var(--blood2);font-size:.78rem;letter-spacing:.2em}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-  .card{padding:20px 20px 16px;transition:transform .15s ease,box-shadow .15s ease}
-  .card:hover{transform:translateY(-3px);box-shadow:0 22px 54px rgba(0,0,0,.6),0 0 44px rgba(224,30,55,.22)}
+  .card{padding:20px 20px 16px;transition:transform .15s ease,box-shadow .18s ease,border-color .18s ease,filter .18s ease}
+  .card:hover{border-color:var(--blood2);filter:brightness(1.08);box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 58px rgba(255,59,87,.48),0 0 18px rgba(255,122,69,.28),inset 0 0 24px rgba(224,30,55,.14)}
   .card .sys{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--faint);margin-bottom:12px}
   .card h3{margin:0 0 4px;font-size:1.28rem;letter-spacing:.04em;text-transform:uppercase}
   .card h3 .glyph{color:var(--blood2);text-shadow:0 0 14px rgba(255,59,87,.8);margin-right:8px}
@@ -76,7 +76,7 @@
   @keyframes gridDrift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 0,44px 44px,44px 44px,0 0}}
   @keyframes gridLayerDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-88px,-88px,0)}}
   @keyframes scanSweep{from{background-position:0 -220px,0 0}to{background-position:0 110vh,0 3px}}
-  @keyframes cardFloat{0%,100%{transform:translateY(0);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 26px rgba(224,30,55,.10)}50%{transform:translateY(-5px);box-shadow:0 24px 56px rgba(0,0,0,.6),0 0 46px rgba(224,30,55,.28)}}
+  @keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}} /* transform only: animating box-shadow here overrides .card:hover glow */
   @keyframes cornerPulse{0%,100%{opacity:.55}50%{opacity:1}}
   @keyframes glowPulse{0%,100%{text-shadow:0 0 18px rgba(255,59,87,.40)}50%{text-shadow:0 0 34px rgba(255,59,87,.75)}}
   @keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.45}}
