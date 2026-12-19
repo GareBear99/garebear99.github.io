@@ -47,7 +47,8 @@
   .slide img{display:block;width:100%;height:auto}
   .slide figcaption{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--dim);padding:10px 14px;border-top:1px solid var(--line);background:rgba(5,5,7,.72)}
   .slide figcaption b{color:var(--blood2)}
-  .slide-arrow{position:absolute;top:42%;z-index:3;width:42px;height:42px;border:1px solid var(--line2);background:rgba(5,5,7,.72);color:var(--ink);font-size:1.3rem;cursor:pointer}
+  .slide-arrow{position:absolute;top:42%;z-index:3;width:42px;height:42px;border:1px solid var(--line2);background:rgba(5,5,7,.72);color:var(--ink);font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
+  .slideshow:hover .slide-arrow,.slideshow:focus-within .slide-arrow{opacity:1;pointer-events:auto}
   .slide-arrow:hover{border-color:var(--blood2);box-shadow:0 0 18px rgba(255,59,87,.5)}
   .slide-prev{left:12px}.slide-next{right:12px}
   .slide-dots{display:flex;gap:9px;justify-content:center;align-items:center;padding:13px 0 4px}
@@ -135,22 +136,20 @@
     <div class="hud shot slideshow" id="lucid-slideshow" aria-roledescription="carousel" aria-label="Lucid Terminal screenshots">
       <div class="bar"><span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span><span>LUCID TERMINAL &mdash; LIVE UI</span><span style="margin-left:auto">FEED: REAL SCREENSHOTS</span></div>
       <div class="slides" id="lucid-slides">
-        <figure class="slide"><img src="lucid-slide-1-terminal.jpg" alt="Lucid Terminal v1.1.0 terminal full view at DEFCON 3, prompt bar" width="1280" height="823" loading="eager"><figcaption><b>1 / 5</b> &mdash; TERMINAL &mdash; DEFCON 3, plain shell, blood drop in the prompt bar</figcaption></figure>
-        <figure class="slide"><img src="lucid-slide-2-synth.jpg" alt="Lucid Terminal synth shell: wireframe globe with glowing eye at centre, probe settings and shell panels" width="1280" height="823" loading="lazy"><figcaption><b>2 / 5</b> &mdash; SYNTH &mdash; Proto-Synth shell, wireframe globe and eye, Sentinel mounted and dormant</figcaption></figure>
-        <figure class="slide"><img src="lucid-slide-3-ai-chat.jpg" alt="Lucid Terminal AI Chat surface full view, separate from the terminal" width="1280" height="823" loading="lazy"><figcaption><b>3 / 5</b> &mdash; AI CHAT &mdash; its own surface, never inside your shell</figcaption></figure>
-        <figure class="slide"><img src="lucid-slide-4-settings.jpg" alt="Lucid Terminal Settings appearance themes full view" width="1280" height="823" loading="lazy"><figcaption><b>4 / 5</b> &mdash; SETTINGS &mdash; themes, security, permissions, plugins and modules</figcaption></figure>
-        <figure class="slide"><img src="lucid-slide-5-profiles.jpg" alt="Lucid Terminal Profile settings, Guest profile" width="1280" height="823" loading="lazy"><figcaption><b>5 / 5</b> &mdash; PROFILES &mdash; Guest profile, synth in demo mode</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-4-terminal-ai-chat-v2.jpg" alt="Lucid Terminal terminal and AI Chat together full window, real conversation with replies beside the shell at DEFCON 3" width="1280" height="823" loading="eager"><figcaption><b>1 / 4</b> &mdash; TERMINAL + AI CHAT &mdash; a real conversation beside the shell, chat on its own surface</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-1-terminal-history.jpg" alt="Lucid Terminal v1.1.0 full window: terminal at DEFCON 3 with the History panel open beside it, past commands readable" width="1280" height="823" loading="lazy"><figcaption><b>2 / 4</b> &mdash; TERMINAL + HISTORY &mdash; DEFCON 3, plain shell, History panel open with past commands</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-2-synth-fullwindow.jpg" alt="Lucid Terminal synth full window: Proto-Synth shell, wireframe globe with glowing eye at centre, probe settings and shell panels" width="1280" height="823" loading="lazy"><figcaption><b>3 / 4</b> &mdash; SYNTH &mdash; Proto-Synth shell full window, wireframe globe and eye, probe and shell panels</figcaption></figure>
+        <figure class="slide"><img src="lucid-slide-5-profiles-picker-v2.jpg" alt="Lucid Terminal Profiles picker screen full window" width="1280" height="823" loading="lazy"><figcaption><b>4 / 4</b> &mdash; PROFILES &mdash; the profiles picker, choose who is using Lucid</figcaption></figure>
       </div>
       <button class="slide-arrow slide-prev" type="button" aria-label="Previous photo">&#8249;</button>
       <button class="slide-arrow slide-next" type="button" aria-label="Next photo">&#8250;</button>
       <div class="slide-dots" role="tablist" aria-label="Photo position">
-        <button class="slide-dot active" type="button" data-slide="0" aria-label="Show photo 1: Terminal" aria-current="true"></button>
-        <button class="slide-dot" type="button" data-slide="1" aria-label="Show photo 2: Synth shell" aria-current="false"></button>
-        <button class="slide-dot" type="button" data-slide="2" aria-label="Show photo 3: AI Chat" aria-current="false"></button>
-        <button class="slide-dot" type="button" data-slide="3" aria-label="Show photo 4: Settings" aria-current="false"></button>
-        <button class="slide-dot" type="button" data-slide="4" aria-label="Show photo 5: Profiles" aria-current="false"></button>
+        <button class="slide-dot active" type="button" data-slide="0" aria-label="Show photo 1: Terminal and AI Chat" aria-current="true"></button>
+        <button class="slide-dot" type="button" data-slide="1" aria-label="Show photo 2: Terminal and History" aria-current="false"></button>
+        <button class="slide-dot" type="button" data-slide="2" aria-label="Show photo 3: Synth shell" aria-current="false"></button>
+        <button class="slide-dot" type="button" data-slide="3" aria-label="Show photo 4: Profiles" aria-current="false"></button>
       </div>
-      <div class="slide-count" id="lucid-slide-count">PHOTO 1 OF 5 &mdash; TERMINAL</div>
+      <div class="slide-count" id="lucid-slide-count">PHOTO 1 OF 4 &mdash; TERMINAL + AI CHAT</div>
     </div>
     <p class="caption">// REAL UI CAPTURES FROM LUCID TERMINAL v1.1.0 &mdash; DOTS SHOW WHICH PHOTO YOU ARE ON.</p>
   </div>
@@ -354,7 +353,7 @@
   var track=document.getElementById('lucid-slides');
   var dots=[].slice.call(box.querySelectorAll('.slide-dot'));
   var count=document.getElementById('lucid-slide-count');
-  var names=['TERMINAL','SYNTH SHELL','AI CHAT','SETTINGS','PROFILES'];
+  var names=['TERMINAL + AI CHAT','TERMINAL + HISTORY','SYNTH SHELL','PROFILES'];
   var i=0,timer=null;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(n){
